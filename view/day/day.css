@@ -1,0 +1,59 @@
+/**
+ * Styles vue journalière (day) — Module Agenda ZwiiCMS
+ * Palette ZwiiCMS : neutre #F6F7F8 / #ECEFF1, bordure #D8DFE3, texte #212223
+ */
+
+/* ── Barre de navigation (commune index/day/week) ──────────────────────── */
+.agendaNavBar { background:#ECEFF1; border:1px solid #D8DFE3; border-radius:2px; margin-bottom:10px; }
+.agendaResTitle { font-weight:bold; font-size:1.1em; padding:6px 4px; display:inline-block; }
+.agendaDateNav  { text-align:center; }
+.agendaBtnNav   { display:inline-block !important; width:auto !important; padding:6px 14px; font-size:1.3em; font-weight:bold; background:#D8DFE3; color:#212223; border-radius:2px; vertical-align:middle; margin:0 4px; }
+.agendaBtnNav:hover { background:#C5CDD1; text-decoration:none; }
+.agendaCurrentDate  { display:inline-block; font-weight:bold; font-size:1em; vertical-align:middle; margin:0 8px; text-transform:capitalize; }
+.agendaViewLinks    { text-align:right; }
+.agendaBtnView, .agendaBtnToday, .agendaBtnBook { display:inline-block !important; width:auto !important; padding:6px 12px; font-size:.9em; margin-left:4px; border-radius:2px; background:#94A5B0; color:#FFF; }
+.agendaBtnView:hover, .agendaBtnToday:hover { background:#7A8A94; text-decoration:none; }
+.agendaBtnToday { background:#212223; }
+.agendaBtnBook  { background:#27AE60; }
+.agendaBtnBook:hover { background:#1E8449; text-decoration:none; }
+
+/* ── Grille ────────────────────────────────────────────────────────────── */
+.agendaGrid     { table-layout:fixed; }
+.agendaThTime, .agendaTdTime { width:60px; min-width:60px; text-align:center; font-size:.85em; color:#94A5B0; white-space:nowrap; }
+.agendaThUnit   { text-align:center; font-size:.9em; font-weight:bold; padding:8px 4px; background:#ECEFF1; }
+.agendaTdCell   { padding:4px 6px; font-size:.85em; vertical-align:top; min-height:28px; border:1px solid #D8DFE3; transition:background .2s; }
+.slotFree       { background:#F6F7F8; }
+[onclick].slotFree        { cursor:pointer; }
+[onclick].slotFree:hover  { background:#E8F8EE; border-color:#27AE60; }
+.agendaCellFreeHint       { display:block; text-align:center; color:#C5D1D4; font-size:1.2em; line-height:20px; user-select:none; }
+[onclick].slotFree:hover .agendaCellFreeHint { color:#27AE60; }
+.slotConfirmed  { background:#FDECEA; border-left:3px solid #E74C3C; cursor:pointer; }
+.slotBusy       { background:#FDECEA; border-left:3px solid #E74C3C; cursor:pointer; } /* compat */
+.slotPending    { background:#FEF3CC; border-left:3px solid #F39C12; cursor:pointer; }
+.slotConfirmed:hover { filter:brightness(.98); }
+.slotBusy:hover { filter:brightness(.98); }
+.slotPending:hover { filter:brightness(.98); }
+.slotCancelled { background:#ECEFF1; border-left:3px solid #94A5B0; cursor:pointer; opacity:.7; text-decoration:line-through; }
+.slotCancelled:hover { opacity:1; }
+.agendaCellName   { display:block; font-weight:bold; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.agendaCellGuests { display:block; font-size:.85em; color:#50616C; margin-top:2px; }
+.agendaEmpty      { font-style:italic; color:#94A5B0; padding:20px 0; text-align:center; }
+
+/* ── Sidebar admin ─────────────────────────────────────────────────────── */
+.agendaSidebar    { position:sticky; top:10px; }
+.agendaFormBlock, .agendaDetailBlock { box-shadow:0 1px 4px rgba(0,0,0,.08); }
+#agendaDetailContent p { margin:6px 0; font-size:.9em; word-break:break-word; }
+#agendaDetailContent strong { color:#50616C; }
+.agendaStatus         { display:inline-block; padding:2px 8px; border-radius:10px; font-size:.85em; font-weight:bold; }
+.agendaStatus-pending   { background:#FEF3CC; color:#B7820A; }
+.agendaStatus-confirmed { background:#FDECEA; color:#8B1A0D; }
+.agendaStatus-cancelled { background:#ECEFF1; color:#50616C; }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media screen and (max-width:768px) {
+    .agendaNavBar .col4 { width:100%; text-align:center; }
+    .agendaViewLinks    { text-align:center; }
+    .agendaBtnNav, .agendaBtnView, .agendaBtnToday, .agendaBtnBook { margin:3px; }
+    .agendaThTime, .agendaTdTime { width:44px; min-width:44px; font-size:.78em; }
+    .agendaSidebar { position:static; }
+}

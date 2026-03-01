@@ -1,0 +1,51 @@
+/**
+ * Styles vue configuration (config) — Module Agenda ZwiiCMS
+ */
+
+/* ── Sections ─────────────────────────────────────────────────────── */
+.agendaConfigSection { margin-bottom:24px; }
+.agendaConfigH3      { font-size:1.2em; font-weight:bold; border-bottom:1px solid #D8DFE3; padding-bottom:6px; margin:20px 0 10px; }
+
+/* ── Bloc ressource ───────────────────────────────────────────────── */
+.agendaResBlock { box-shadow:0 1px 4px rgba(0,0,0,.07); }
+.agendaResBlock h4 { font-weight:bold; display:flex; align-items:center; gap:8px; }
+.agendaResId    { font-size:.75em; font-weight:normal; color:#94A5B0; }
+
+/* ── Bouton supprimer ressource ──────────────────────────────────── */
+.agendaBtnDelRes {
+    display   : inline-block !important;
+    width     : auto !important;
+    padding   : 6px 14px;
+    font-size : .85em;
+    background: #E74C3C;
+    color     : #FFF;
+    border    : 0;
+    border-radius: 2px;
+    cursor    : pointer;
+    transition: background .2s;
+}
+.agendaBtnDelRes:hover { background:#C0392B; }
+
+/* ── Tableau réservations ────────────────────────────────────────── */
+.agendaBookingTable { table-layout:fixed; }
+
+.agendaStatus         { display:inline-block; padding:2px 8px; border-radius:10px; font-size:.82em; font-weight:bold; }
+.agendaStatus-pending   { background:#FEF3CC; color:#B7820A; }
+.agendaStatus-confirmed { background:#FDECEA; color:#8B1A0D; }
+.agendaStatus-cancelled { background:#ECEFF1; color:#50616C; }
+
+/* ── Boutons d'action dans le tableau ────────────────────────────── */
+.agendaBtnAction {
+    display       : inline-block !important;
+    width         : auto !important;
+    padding       : 4px 8px;
+    font-size     : .78em;
+    margin        : 2px 1px;
+    border-radius : 2px;
+    color         : #FFF;
+    text-align    : center;
+}
+.agendaBtnAction:hover { text-decoration:none; filter:brightness(.9); }
+
+/* ── Vide ─────────────────────────────────────────────────────────── */
+.agendaEmpty { font-style:italic; color:#94A5B0; padding:20px 0; text-align:center; }

@@ -1,0 +1,19 @@
+/**
+ * Styles vue mensuelle (index) — Module Agenda ZwiiCMS
+ * Complète animated-calendar.css avec les éléments de navigation.
+ */
+
+/* ── Barre de navigation (partagée avec day/week via même convention) ── */
+.agendaNavBar { background:#ECEFF1; border:1px solid #D8DFE3; border-radius:2px; margin-bottom:10px; }
+.agendaResTitle { font-weight:bold; font-size:1.1em; padding:6px 4px; display:inline-block; }
+.agendaCurrentDate { font-size:1em; vertical-align:middle; }
+.agendaViewLinks { text-align:right; }
+.agendaBtnView, .agendaBtnToday, .agendaBtnBook {
+    display:inline-block !important; width:auto !important;
+    padding:6px 12px; font-size:.9em; margin-left:4px; border-radius:2px;
+    background:#94A5B0; color:#FFF;
+}
+.agendaBtnView:hover, .agendaBtnToday:hover { background:#7A8A94; text-decoration:none; }
+.agendaBtnToday { background:#212223; }
+.agendaBtnBook  { background:#27AE60; }
+.agendaBtnBook:hover { background:#1E8449; text-decoration:none; }

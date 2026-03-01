@@ -1,0 +1,159 @@
+/**
+ * Vendor animated-calendar — Module Agenda ZwiiCMS
+ * Styles de la vue mensuelle (grille calendrier)
+ * Chargé automatiquement par ZwiiCMS via inc.json
+ */
+
+/* ── Conteneur principal ──────────────────────────────────────── */
+#agendaCalWrap {
+    font-family : inherit;
+}
+
+/* ── En-tête du calendrier (mois + navigation) ───────────────── */
+#agendaCalHeader {
+    display         : flex;
+    align-items     : center;
+    justify-content : space-between;
+    padding         : 8px 4px;
+    margin-bottom   : 6px;
+}
+
+#agendaCalTitle {
+    font-size      : 1.1em;
+    font-weight    : bold;
+    text-transform : capitalize;   /* "mars 2025" → "Mars 2025" */
+}
+
+.agendaCalNavBtn {
+    cursor      : pointer;
+    padding     : 5px 12px;
+    background  : #ECEFF1;
+    border      : 1px solid #D8DFE3;
+    border-radius: 2px;
+    font-size   : 1.1em;
+    line-height : 1;
+    transition  : background .2s;
+    user-select : none;
+}
+
+.agendaCalNavBtn:hover { background : #D8DFE3; }
+
+/* ── Grille 7 colonnes ────────────────────────────────────────── */
+#agendaCalGrid {
+    display               : grid;
+    grid-template-columns : repeat(7, 1fr);
+    gap                   : 2px;
+}
+
+/* Noms des jours (lun, mar …) */
+.agendaCalDow {
+    text-align  : center;
+    font-size   : 0.78em;
+    font-weight : bold;
+    color       : #94A5B0;
+    padding     : 4px 0;
+    text-transform : uppercase;
+}
+
+/* Cellule journée */
+.agendaCalDay {
+    min-height    : 72px;
+    padding       : 4px;
+    background    : #F6F7F8;
+    border        : 1px solid #E0E5E8;
+    border-radius : 2px;
+    vertical-align: top;
+    cursor        : pointer;
+    transition    : background .15s;
+    position      : relative;
+}
+
+.agendaCalDay:hover           { background : #EDF2F4; }
+.agendaCalDay.calToday        { border : 2px solid #212223; }
+.agendaCalDay.calOtherMonth   { background : #FAFAFA; opacity : .55; cursor: default; }
+.agendaCalDay.calOtherMonth:hover { background : #FAFAFA; }
+
+/* Numéro du jour */
+.agendaCalDayNum {
+    font-size   : 0.82em;
+    font-weight : bold;
+    color       : #50616C;
+    display     : block;
+    margin-bottom: 3px;
+}
+
+.calToday .agendaCalDayNum {
+    background    : #212223;
+    color         : #FFF;
+    border-radius : 50%;
+    width         : 20px;
+    height        : 20px;
+    line-height   : 20px;
+    text-align    : center;
+    display       : inline-block;
+}
+
+/* Événements dans la cellule */
+.agendaCalEvent {
+    display       : block;
+    font-size     : 0.72em;
+    padding       : 1px 4px;
+    border-radius : 2px;
+    margin-bottom : 2px;
+    white-space   : nowrap;
+    overflow      : hidden;
+    text-overflow : ellipsis;
+    cursor        : pointer;
+    transition    : filter .15s;
+}
+
+.agendaCalEvent:hover { filter : brightness(.9); }
+
+/* Couleurs selon le statut de la réservation */
+.bookingConfirmed { background : #FDECEA; color : #8B1A0D; }
+.bookingPending   { background : #FEF3CC; color : #7A540A; }
+.bookingCancelled { background : #ECEFF1; color : #50616C; text-decoration: line-through; }
+
+/* Indicateur overflow (+N autres) */
+.agendaCalMore {
+    font-size  : 0.70em;
+    color      : #94A5B0;
+    font-style : italic;
+    display    : block;
+    margin-top : 2px;
+}
+
+/* ── Tooltip de détail ────────────────────────────────────────── */
+#agendaCalTooltip {
+    position      : fixed;
+    z-index       : 900;
+    background    : #212223;
+    color         : #FFF;
+    padding       : 8px 12px;
+    border-radius : 4px;
+    font-size     : 0.85em;
+    max-width     : 260px;
+    pointer-events: none;
+    opacity       : 0;
+    transition    : opacity .15s;
+    line-height   : 1.4;
+}
+
+#agendaCalTooltip.visible { opacity : 1; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media screen and (max-width: 600px) {
+    .agendaCalDay    { min-height : 44px; padding : 2px; }
+    .agendaCalDayNum { font-size  : 0.75em; }
+    .agendaCalEvent  { display    : none; }   /* masque les events, garde juste le numéro */
+    .agendaCalDay.hasEvent::after {
+        /* Remplace l'event par un simple point coloré */
+        content       : '';
+        display       : block;
+        width         : 6px;
+        height        : 6px;
+        border-radius : 50%;
+        background    : #E74C3C;
+        margin        : 2px auto 0;
+    }
+}
